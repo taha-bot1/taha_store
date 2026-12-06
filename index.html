@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAHA STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b0a;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #193b28}
+.logo{font-size:27px;font-weight:bold;color:#39ff75}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{text-align:center;padding:55px 15px}
+.hero h1{font-size:42px;margin:10px}
+.hero h1 span{color:#39ff75}
+.hero p{color:#aaa}
+button{background:#39ff75;color:#061009;border:0;padding:13px 25px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{max-width:1100px;margin:35px auto;padding:0 18px}
+h2{color:#39ff75}
+.panel{background:#111915;border:1px solid #234832;border-radius:14px;padding:22px;margin-top:18px}
+iframe{width:100%;height:480px;border:0;border-radius:10px;background:#000}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.stat{text-align:center;background:#111915;border:1px solid #234832;border-radius:12px;padding:25px}
+.stat strong{display:block;font-size:30px;color:#39ff75;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#111915;border:1px solid #234832;border-radius:12px;padding:22px;text-align:center}
+.card h3{color:#39ff75}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #193b28}
+.small{font-size:13px;color:#999;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TAHA <span>STORE</span></div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#stream">البث</a>
+  <a href="#points">النقاط</a>
+  <a href="#shop">المتجر</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>مرحبا بك في <span>TAHA STORE</span></h1>
+ <p>شاهد البث، اجمع TAHA POINTS واستبدلها بالمكافآت!</p>
+ <a href="#stream"><button>شاهد البث الآن</button></a>
+</div>
+
+<section id="stream">
+ <h2>📺 البث المباشر - TAHAFF_TV</h2>
+ <div class="panel">
+  <iframe src="https://player.kick.com/TAHAFF_TV"
+   allowfullscreen></iframe>
+ </div>
+</section>
+
+<section id="points">
+ <h2>💚 رصيد TAHA POINTS</h2>
+ <div class="stats">
+  <div class="stat">رصيدك الحالي<strong id="points">0</strong></div>
+  <div class="stat">النقاط القادمة<strong id="timer">05:00</strong></div>
+ </div>
+ <div class="panel">
+  <p>النظام التجريبي: نقطة واحدة كل 5 دقائق.</p>
+  <p class="small">ملاحظة: هذا مؤقت تجريبي للواجهة فقط، ولا يتحقق من مشاهدة البث فعلياً ولا يحفظ رصيداً آمناً. نظام النقاط الحقيقي يحتاج حسابات وقاعدة بيانات وخادماً.</p>
+ </div>
+</section>
+
+<section id="shop">
+ <h2>🛒 متجر المكافآت</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>مكافأة 1</h3>
+   <p>100 TAHA POINTS</p>
+   <button onclick="alert('المتجر قيد التطوير')">قريباً</button>
+  </div>
+  <div class="card">
+   <h3>مكافأة 2</h3>
+   <p>500 TAHA POINTS</p>
+   <button onclick="alert('المتجر قيد التطوير')">قريباً</button>
+  </div>
+  <div class="card">
+   <h3>مكافأة 3</h3>
+   <p>1000 TAHA POINTS</p>
+   <button onclick="alert('المتجر قيد التطوير')">قريباً</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ TAHA STORE © 2026 - جميع الحقوق محفوظة
+</footer>
+
+<script>
+let seconds = 300;
+let points = 0;
+
+setInterval(() => {
+ seconds--;
+ if(seconds <= 0){
+  points++;
+  seconds = 300;
+  document.getElementById("points").textContent = points;
+ }
+ let m = Math.floor(seconds / 60);
+ let s = seconds % 60;
+ document.getElementById("timer").textContent =
+  String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+},1000);
+</script>
+
+</body>
+</html>
