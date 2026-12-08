@@ -1,3 +1,4 @@
+
 {
   "name": "taha-store",
   "version": "1.0.0",
@@ -7,6 +8,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
   }
 }
+
