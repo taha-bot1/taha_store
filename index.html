@@ -1,281 +1,161 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAHA STORE | Kick Rewards</title>
-<meta name="theme-color" content="#080b0a">
-
+<title>TAHA STORE | متجر المكافآت</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
- margin:0;background:#080b0a;color:#fff;
+ margin:0;background:#090910;color:white;
  font-family:Arial,Tahoma,sans-serif;
 }
-:root{--green:#39ff75;--panel:#111915;--border:#234832}
 header{
- position:sticky;top:0;z-index:10;
- background:#090e0bdc;backdrop-filter:blur(12px);
- border-bottom:1px solid var(--border);
- padding:17px 6%;
  display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap;
+ align-items:center;padding:20px 7%;
+ background:#11111c;border-bottom:1px solid #29243b;
 }
-.logo{font-size:25px;font-weight:900;color:var(--green)}
-.logo span{color:white}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--green)}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:#35e6a0}
+nav a{color:white;text-decoration:none;margin:0 12px}
 .hero{
- text-align:center;padding:85px 18px 75px;
- background:radial-gradient(ellipse at top,#164c2b 0%,#080b0a 65%);
+ text-align:center;padding:75px 20px 65px;
+ background:radial-gradient(ellipse at top,#38205c,#090910 70%);
 }
-.tag{
- display:inline-block;border:1px solid #287d43;
- color:var(--green);padding:8px 17px;
- border-radius:30px;font-size:13px;
-}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:22px 0 12px}
-.hero h1 span{color:var(--green)}
-.hero p{color:#aaa;line-height:1.9}
+.hero h1{font-size:42px;margin:10px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#c4c1d2;font-size:17px;line-height:1.8}
 .btn{
- display:inline-block;background:var(--green);color:#07100a;
- padding:14px 25px;border-radius:9px;
- text-decoration:none;font-weight:bold;border:0;
- cursor:pointer;font-size:15px;
+ display:inline-block;padding:14px 25px;
+ border-radius:10px;text-decoration:none;
+ font-weight:bold;margin:8px;
 }
-.btn:hover{filter:brightness(1.12)}
-.btn-outline{
- background:transparent;color:var(--green);
- border:1px solid var(--green);
-}
-section{max-width:1100px;margin:65px auto;padding:0 18px}
-.section-title{font-size:27px;margin-bottom:8px}
-.section-title span{color:var(--green)}
-.subtitle{color:#999;font-size:14px;line-height:1.8}
-.panel{
- background:linear-gradient(145deg,#141d17,#0e130f);
- border:1px solid var(--border);
- border-radius:16px;padding:22px;margin-top:20px;
-}
-iframe{
- width:100%;height:480px;border:0;
- border-radius:12px;background:#000;
-}
-.stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;margin-top:22px;
-}
-.stat{
- background:var(--panel);border:1px solid var(--border);
- border-radius:14px;padding:25px;text-align:center;
-}
-.stat .number{
- display:block;color:var(--green);
- font-size:35px;font-weight:bold;margin-top:12px;
-}
+.primary{background:#8b5cf6;color:white}
+.secondary{border:1px solid #35e6a0;color:#35e6a0}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.section-title{font-size:25px;margin-bottom:22px}
 .cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:17px;margin-top:25px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
 }
 .card{
- background:linear-gradient(145deg,#151e18,#0d120e);
- border:1px solid var(--border);
- border-radius:16px;padding:25px;text-align:center;
- transition:.2s;
+ background:#151522;border:1px solid #29263c;
+ padding:24px;border-radius:16px;text-align:center;
 }
-.card:hover{transform:translateY(-5px);border-color:var(--green)}
-.card .emoji{font-size:48px}
-.card h3{color:var(--green);font-size:20px}
-.card p{color:#aaa;line-height:1.8;font-size:14px}
-.card .btn{width:100%;margin-top:10px}
-.steps{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
- gap:15px;margin-top:22px;
-}
-.step{
- padding:22px;background:var(--panel);
- border:1px solid var(--border);border-radius:13px;
-}
-.step strong{color:var(--green);font-size:24px}
-.step p{color:#aaa;line-height:1.8;font-size:14px}
-.notice{
- color:#aaa;font-size:13px;line-height:1.9;
- background:#171b13;border:1px solid #55502a;
- padding:16px;border-radius:10px;margin-top:20px;
-}
+.card .emoji{font-size:40px}
+.card h3{color:#c4b5fd}
+.card p{color:#aaa;line-height:1.7}
+.status{color:#35e6a0;font-weight:bold}
+.coming{color:#fbbf24;font-size:13px}
 footer{
- text-align:center;padding:35px 15px;
- border-top:1px solid var(--border);
- color:#888;font-size:13px;line-height:2;
+ text-align:center;padding:30px;color:#888;
+ border-top:1px solid #29243b;margin-top:40px;
 }
-footer span{color:var(--green)}
 @media(max-width:600px){
- header{justify-content:center}
- nav{justify-content:center;gap:13px}
- iframe{height:270px}
- section{margin:45px auto}
+ header{padding:16px;flex-direction:column;gap:15px}
+ nav a{margin:0 6px;font-size:13px}
+ .hero h1{font-size:32px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">TAHA <span>STORE</span> 🐊</div>
+ <div class="logo">TAHA <span>STORE</span></div>
  <nav>
   <a href="#home">الرئيسية</a>
-  <a href="#stream">البث</a>
-  <a href="#points">النقاط</a>
-  <a href="#shop">Free Fire</a>
-  <a href="#how">كيف يعمل؟</a>
+  <a href="#rewards">المكافآت</a>
+  <a href="#channel">القناة</a>
  </nav>
 </header>
 
-<div class="hero" id="home">
- <div class="tag">🐊 TAHA STORE OFFICIAL</div>
+<section class="hero" id="home">
  <h1>مرحبا بك في <span>TAHA STORE</span></h1>
  <p>
-  شاهد البث المباشر على Kick<br>
-  تابع فعالياتنا واكتشف مكافآت Free Fire!
+  شاهد البث المباشر لقناة TAHAFF-TV<br>
+  واجمع النقاط واستعد لاكتشاف المكافآت!
  </p>
- <a class="btn" href="#stream">📺 شاهد البث الآن</a>
- <a class="btn btn-outline" href="#shop">🎮 متجر المكافآت</a>
-</div>
+ <a class="btn primary"
+ href="https://taha-store.onrender.com/auth/login">
+  تسجيل الدخول عبر Kick
+ </a>
+ <a class="btn secondary"
+ href="https://kick.com/tahaff-tv">
+  مشاهدة القناة
+ </a>
+</section>
 
-<section id="stream">
- <h2 class="section-title">📺 البث <span>المباشر</span></h2>
- <p class="subtitle">تابع بث TAHAFF_TV مباشرة من Kick.</p>
- <div class="panel">
-  <iframe
-   src="https://player.kick.com/TAHAFF_TV"
-   allowfullscreen
-   loading="lazy"
-   title="TAHAFF_TV Kick Stream">
-  </iframe>
-  <p class="subtitle">
-   إذا لم يظهر البث، يمكنك مشاهدته مباشرة على قناة Kick.
+<main class="container">
+
+ <section id="channel">
+  <h2 class="section-title">🎮 قناة البث المباشر</h2>
+  <div class="cards">
+   <div class="card">
+    <div class="emoji">📺</div>
+    <h3>TAHAFF-TV</h3>
+    <p>قناتنا الرسمية على Kick</p>
+    <p class="status">القناة متصلة بالنظام</p>
+    <a class="btn primary"
+    href="https://kick.com/tahaff-tv">
+     دخول القناة
+    </a>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🟢</div>
+    <h3>حالة البث</h3>
+    <p>تابع البث من القناة الرسمية</p>
+    <a class="btn secondary"
+    href="https://taha-store.onrender.com/channel">
+     معلومات القناة
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <section id="rewards" style="margin-top:50px">
+  <h2 class="section-title">💎 متجر المكافآت</h2>
+  <div class="cards">
+   <div class="card">
+    <div class="emoji">💎</div>
+    <h3>جواهر Free Fire</h3>
+    <p>استبدل نقاطك بجواهر اللعبة</p>
+    <div class="coming">قريباً</div>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🎁</div>
+    <h3>هدايا حصرية</h3>
+    <p>مكافآت خاصة بالمشاهدين</p>
+    <div class="coming">قريباً</div>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🏆</div>
+    <h3>مسابقات</h3>
+    <p>شارك واربح جوائز مميزة</p>
+    <div class="coming">قريباً</div>
+   </div>
+  </div>
+ </section>
+
+ <section style="margin-top:50px;text-align:center">
+  <h2>⭐ نظام نقاط المشاهدة</h2>
+  <p style="color:#aaa;line-height:1.8">
+   قريباً ستتمكن من جمع النقاط أثناء مشاهدة البث
+   واستبدالها بمكافآت حصرية.
   </p>
-  <a class="btn" target="_blank"
-   href="https://kick.com/TAHAFF_TV">
-   افتح قناة Kick
-  </a>
- </div>
-</section>
+ </section>
 
-<section id="points">
- <h2 class="section-title">💚 رصيد <span>TAHA POINTS</span></h2>
- <p class="subtitle">لوحة متابعة النقاط والمكافآت.</p>
-
- <div class="stats">
-  <div class="stat">
-   رصيد نقاطك
-   <span class="number" id="pointsBalance">0</span>
-  </div>
-  <div class="stat">
-   حالة الحساب
-   <span class="number" style="font-size:22px">قريباً</span>
-  </div>
- </div>
-
- <div class="notice">
-  💚 نظام احتساب النقاط وربطها بمدة مشاهدة البث قيد التطوير.
-  لن تتم إضافة نقاط حقيقية بمجرد فتح البث؛ يجب ربط الموقع
-  بخادم وقاعدة بيانات والتحقق من المشاهدات عبر تكامل موثوق مع Kick.
- </div>
-</section>
-
-<section id="shop">
- <h2 class="section-title">💎 متجر <span>FREE FIRE</span></h2>
- <p class="subtitle">
-  اختر المكافأة التي ترغب في الحصول عليها.
- </p>
-
- <div class="cards">
-
-  <div class="card">
-   <div class="emoji">💎</div>
-   <h3>100 جوهرة</h3>
-   <p>مكافأة Free Fire</p>
-   <button class="btn" onclick="comingSoon()">قريباً</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">💎</div>
-   <h3>310 جوهرة</h3>
-   <p>مكافأة Free Fire</p>
-   <button class="btn" onclick="comingSoon()">قريباً</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">💎</div>
-   <h3>520 جوهرة</h3>
-   <p>مكافأة Free Fire</p>
-   <button class="btn" onclick="comingSoon()">قريباً</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🔥</div>
-   <h3>مكافأة خاصة</h3>
-   <p>مفاجآت وفعاليات خاصة بالمتابعين.</p>
-   <button class="btn" onclick="comingSoon()">قريباً</button>
-  </div>
-
- </div>
-
- <div class="notice">
-  ⚠️ المتجر حالياً واجهة تجريبية. طلبات الشحن والدفع
-  وتسليم الجواهر غير مفعلة بعد.
- </div>
-</section>
-
-<section id="how">
- <h2 class="section-title">كيف يعمل <span>TAHA STORE؟</span></h2>
- <p class="subtitle">الطريقة التي سيعمل بها نظام المكافآت بعد إطلاقه.</p>
-
- <div class="steps">
-  <div class="step">
-   <strong>01</strong>
-   <h3>شاهد البث</h3>
-   <p>تابع قناة TAHAFF_TV على Kick.</p>
-  </div>
-
-  <div class="step">
-   <strong>02</strong>
-   <h3>اجمع النقاط</h3>
-   <p>تُحتسب النقاط وفق نظام المشاهدة بعد تفعيل الحسابات والتحقق.</p>
-  </div>
-
-  <div class="step">
-   <strong>03</strong>
-   <h3>اختر المكافأة</h3>
-   <p>اختر مكافأة Free Fire من المتجر.</p>
-  </div>
-
-  <div class="step">
-   <strong>04</strong>
-   <h3>استلم مكافأتك</h3>
-   <p>بعد تفعيل نظام الطلبات والتحقق من الرصيد، تتم معالجة الطلب.</p>
-  </div>
- </div>
-</section>
+</main>
 
 <footer>
- <div class="logo">TAHA STORE 🐊</div>
- TAHA STORE © 2026 - جميع الحقوق محفوظة
- <br>
- منصة مكافآت مستقلة وليست تابعة رسمياً لـ Kick أو Garena.
+ <div class="logo">TAHA <span>STORE</span></div>
+ <p>جميع الحقوق محفوظة © 2026</p>
+ <p>المتجر الرسمي لمجتمع TAHAFF-TV</p>
 </footer>
-
-<script>
-function comingSoon(){
- alert("💚 متجر TAHA STORE قيد التطوير. ترقبوا الإطلاق!");
-}
-</script>
 
 </body>
 </html>
+
