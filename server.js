@@ -14,8 +14,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 
 const REDIRECT_URI =
   "https://taha-store.onrender.com/auth/callback";
-
-const CHANNEL_SLUG = "TAHAFF_TV";
+const CHANNEL_SLUG = "tahaff-tv";
 
 if (!SESSION_SECRET || !CLIENT_ID || !CLIENT_SECRET) {
   throw new Error("Missing required environment variables.");
