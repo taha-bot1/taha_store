@@ -120,7 +120,6 @@ app.get("/auth/callback", async (req, res) => {
     res.status(500).send("Server error.");
   }
 });
-
 app.get("/channel", async (req, res) => {
   try {
     const token = req.session.kickToken;
