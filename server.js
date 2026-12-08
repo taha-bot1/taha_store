@@ -4,7 +4,7 @@ const session = require("express-session");
 const crypto = require("crypto");
 
 const app = express();
-
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 const CLIENT_ID = process.env.KICK_CLIENT_ID;
 const CLIENT_SECRET = process.env.KICK_CLIENT_SECRET;
