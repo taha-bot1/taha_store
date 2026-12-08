@@ -12,12 +12,11 @@ const CLIENT_ID = process.env.KICK_CLIENT_ID;
 const CLIENT_SECRET = process.env.KICK_CLIENT_SECRET;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
-const REDIRECT_URI =
-  "https://taha-store.onrender.com/auth/callback";
+const REDIRECT_URI = "https://taha-store.onrender.com/auth/callback";
 const CHANNEL_SLUG = "tahaff-tv";
 
-if (!SESSION_SECRET || !CLIENT_ID || !CLIENT_SECRET) {
-  throw new Error("Missing required environment variables.");
+if (!CLIENT_ID || !CLIENT_SECRET || !SESSION_SECRET) {
+  throw new Error("Missing environment variables.");
 }
 
 app.use(session({
@@ -32,16 +31,44 @@ app.use(session({
   }
 }));
 
+// Generate an App Access Token for public channel data
+async function getAppAccessToken() {
+  const response = await fetch("https://id.kick.com/oauth/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: new URLSearchParams({
+      grant_type: "client_credentials",
+      client_id: CLIENT_ID,
+      client_secret: CLIENT_SECRET
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.access_token) {
+    console.error("App token error:", data);
+    throw new Error("Could not obtain Kick app token.");
+  }
+
+  return data.access_token;
+}
+
+// Home page
 app.get("/", (req, res) => {
   res.send(`
     <h1>TAHA STORE</h1>
     <p>Welcome to TAHA STORE</p>
     <a href="/auth/login">Login with Kick</a>
     <br><br>
-    <a href="/channel">View My Kick Channel</a>
+    <a href="/channel">View TAHAFF-TV Channel</a>
+    <br><br>
+    <a href="https://kick.com/tahaff-tv">Open Kick Channel</a>
   `);
 });
 
+// Kick login
 app.get("/auth/login", (req, res) => {
   const verifier = crypto.randomBytes(32).toString("hex");
 
@@ -69,6 +96,7 @@ app.get("/auth/login", (req, res) => {
   );
 });
 
+// Kick login callback
 app.get("/auth/callback", async (req, res) => {
   try {
     const { code, state, error } = req.query;
@@ -101,32 +129,30 @@ app.get("/auth/callback", async (req, res) => {
 
     const data = await response.json();
 
-    if (!response.ok) {
-      console.error("Token exchange failed:", data);
+    if (!response.ok || !data.access_token) {
+      console.error("Login token error:", data);
       return res.status(400).send("Kick login failed.");
     }
 
-    req.session.oauth = null;
     req.session.kickToken = data.access_token;
+    req.session.oauth = null;
 
     res.send(`
       <h1>Kick login successful!</h1>
       <p>Welcome to TAHA STORE.</p>
-      <a href="/channel">View TAHAFF_TV channel</a>
+      <a href="/channel">View TAHAFF-TV Channel</a>
     `);
 
   } catch (err) {
-    console.error(err);
-    res.status(500).send("Server error.");
+    console.error("Callback error:", err.message);
+    res.status(500).send("Login server error.");
   }
 });
+
+// Get public channel information
 app.get("/channel", async (req, res) => {
   try {
-    const token = req.session.kickToken;
-
-    if (!token) {
-      return res.redirect("/auth/login");
-    }
+    const token = await getAppAccessToken();
 
     const params = new URLSearchParams({
       slug: CHANNEL_SLUG
@@ -157,11 +183,12 @@ app.get("/channel", async (req, res) => {
     res.json(channel);
 
   } catch (err) {
-    console.error(err);
+    console.error("Channel error:", err.message);
     res.status(500).send("Channel server error.");
   }
 });
 
+// Health check
 app.get("/health", (req, res) => {
   res.json({ status: "OK" });
 });
@@ -169,4 +196,5 @@ app.get("/health", (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log("TAHA STORE server running on port " + PORT);
 });
+
 
