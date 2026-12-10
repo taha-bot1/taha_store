@@ -1,11 +1,14 @@
-
 {
   "name": "taha-store",
-  "version": "1.0.0",
-  "description": "TAHA STORE backend",
+  "version": "3.0.0",
+  "private": true,
+  "description": "TAHA STORE - Kick rewards website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "express": "^5.1.0",
